@@ -5,7 +5,7 @@ import '../widgets/song_card.dart';
 enum SortOption { defaultOrder, titleAZ, titleZA, artistAZ, artistZA }
 
 class FeedPage extends StatefulWidget {
-  const FeedPage({super.key});
+  const FeedPage({super.key,});
 
   @override
   State<FeedPage> createState() => _FeedPageState();
@@ -62,8 +62,15 @@ class _FeedPageState extends State<FeedPage> {
       body: ListView.builder(
         padding: const EdgeInsets.only(bottom: 20),
         itemCount: songs.length,
-        itemBuilder: (context, index) => SongCard(song: songs[index]),
+        itemBuilder: (context, index){final song = songs[index];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: SongCard( song: song,
+            ),
+          );
+        },
       ),
     );
   }
 }
+  
